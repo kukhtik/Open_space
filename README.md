@@ -14,6 +14,60 @@ Agentic systems · Offline RAG · Tool-verification loops · Numerical engineeri
 
 ---
 
+## Hybrid harness — one frozen card, three machine gates
+
+**Problem.** An agent that reports “done” is not evidence: a self-check runs in the same context as the mistake, so it confirms it. And a task that carries the expected answer measures copying, not capability.
+
+**Approach.** The order is frozen into a **card**: the task in words, the model allowed to execute it, a *different* model allowed to verify it, a command that recomputes the answer from the project’s own source of record, a hidden expected value, and a negative command that must fail. The executor never sees the expected value; the verifier re-derives the answer in a fresh context; the oracle has no model at all. A gate that cannot go red is not a gate — a card missing a marker, or one whose verifier is its own executor, never starts.
+
+![Hybrid harness — schematic](screenshots/hybrid-contour-schematic.png)
+
+| Mechanism | How it works |
+|---|---|
+| **Frozen card** | Task text only at plan time; markers are machine-read, never prose |
+| **Clean room** | The expected value and the negative command stay outside the executor’s context |
+| **Source of record** | The oracle recomputes from the repository, not from a prompt or a hard-coded number |
+| **Two hands, one verdict** | Executor and verifier are different models; the verifier re-derives the result itself |
+| **Fail-closed** | A pin outside the allowlist, a self-verifying card or a mutated oracle stops the card instead of passing it |
+| **Final gate** | After acceptance an independent model reviews the whole bundle; a rejection reopens the card |
+
+Measured on three private boards: **9 cards accepted**, seven of them through the full executor → oracle → verifier cycle — **7/7 independent passes, 8/8 oracle matches, 8/8 negative proofs**. Median cost of one execution step: **≈67k tokens / 42 s**; of the independent verification: **≈32k tokens / 47 s** — both on free model tiers, so what this loop spends is wall-clock, not money.
+
+*Known limits, stated as measured: executor legs are flaky under provider load (the largest observed leg ran 373 s, a 600 s timeout aborts a leg, two runs ended without a marker), and the loop closes only as fast as its slowest hand.*
+
+### Methodology layer — a bootstrap that survives compaction
+
+The harness decides whether work is accepted; it says nothing about how the agent works before that. On top of the same contour the methodology layer is built as a plugin rather than a folder of skills: a `pre_llm_call` hook injects the working method and the tool map **before the model’s first move**, a companion plugin re-injects it after context compaction (the stock bootstrap fires only on the first turn, and the compressor stops protecting the head after the first compression), and a block in the profile’s system prompt survives any resume. Fifteen skills load on demand; one clone serves the machine instead of twelve copies.
+
+What is worth copying is not the skills but the **self-test**: twelve requirements, each with a proof, negative branches included — and one of them states that an injected bootstrap never reaches the transcript, so its proof is a dump of the outgoing request, not a database search. A check that cannot go red is decoration.
+
+*Status: research branch, not merged into daily use — installer and the twelve-requirement test exist, the rollout does not. Written here as an adoption study, not as a shipped feature.*
+
+**Stack:** Python · single-file runner · SQLite task boards holding frozen card bodies · two free model tiers as two independent hands · a model-free oracle · git as the carrier of results. *(Source is local; internals stay private.)*
+
+---
+
+## Knowledge carrier — where an agent keeps project facts
+
+**Problem.** Should project facts live in a skill the agent loads, or in a document tree inside the repository? The usual answer is a matter of taste. It is measurable.
+
+**Approach.** Same facts, two carriers (a skill and a docs tree rooted at an auto-loaded context file), same models, balanced paired runs: 64 paired cells in a harness that loads context files by itself, then a second harness that only loads skills on request.
+
+![Knowledge carrier — schematic](screenshots/carrier-schematic.png)
+
+| | Harness with auto-loaded context | Harness with a skill loader |
+|---|---|---|
+| Carrier that wins | **docs tree** | **skill** |
+| Tokens | **−37 %** | **+100 %** for the same facts |
+| Wall-clock | **−53 %** | — |
+| Quality | unchanged (p = 0.125) | unchanged |
+
+**The result in one line:** carrier cost = **rounds to discover the fact + reads to extract it**. The format is secondary; the harness decides. The docs tree is cheaper where the context file arrives by itself, and it doubles the cost where the agent must first go looking — an index command narrows that gap by 28 % but does not close it.
+
+**Stack:** the same runner · request-size instrumentation that attributes tokens to system prompt, tool schemas and the skill index · paired non-parametric tests on joint cells (timeouts discarded, never silently compared).
+
+---
+
 ## Swarm — multi-agent orchestration with machine acceptance
 
 **Problem.** LLM agents report “done” when the work is not done — they fail silently, leave stubs, loop. A single agent grading itself suffers confirmation bias.
@@ -30,6 +84,8 @@ Agentic systems · Offline RAG · Tool-verification loops · Numerical engineeri
 | **Budget & escalation** | Bounded turns and attempts; after N failures the task escalates to a stronger model or a human, per the task package |
 
 Reference run (`demo-calc-bugfix`): oracle `python test_calc.py` → `ALL TESTS PASSED`, 11/11 checks green, 4 turns, 21 s wall, tamper false.
+
+*This is the v1 contour (October). v2 adds a frozen card with a hidden expected value, a model-free oracle, a verifier that is a different model, and a fail-closed start — see the section above.*
 
 ![Swarm — live kanban board](screenshots/swarm-kanban.png)
 
