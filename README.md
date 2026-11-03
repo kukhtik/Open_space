@@ -31,6 +31,26 @@ Agentic systems · Offline RAG · Tool-verification loops · Numerical engineeri
 | **Fail-closed** | A pin outside the allowlist, a self-verifying card or a mutated oracle stops the card instead of passing it |
 | **Final gate** | After acceptance an independent model reviews the whole bundle; a rejection reopens the card |
 
+### Topologies measured before this
+
+The hybrid is the fifth thing tried, not the first. Each row is a real campaign, not an opinion.
+
+| Topology | How it ran | Measured | What it settled |
+|---|---|---|---|
+| **a1 — monolith session** | one session: plan → code → self-review | 61 sessions · 14 808 calls · 628 h · $10.39; **$0.17 and 243 calls per session** | no independent verdict by construction: **0** defect classes found, `main` exposed — kept only as a control group |
+| **a2 — serial pipeline** | dispatcher → one executor in an isolated worktree → independent verifier | **$0.043 per card** (24 calls, 8.2 min); **$0.087 / 23.6 min** for the full two-card cycle | **2 real defects in the first hour** that the session had missed; `main` stayed clean — became the default |
+| **a3 — competition + judge** | N equal executors on one goal → machine judge → synthesizer | open goal: 21 outputs → 13 unique (**38 % duplicates**), $0.063, 5.0 min, judge **REJECT**; same cost with disjoint subtopics: 21/21 unique, 0 duplicates, 4.8 min, **ACCEPT** | works only when the goal splits into non-overlapping parts and the judge is a machine metric |
+| **sp / sp2 — swarm variants** | parallel hands on the same card | on the long handoff card `sp` was rejected and **`sp2` was the only arm that accepted it**; on the snapshot card both accepted | a swarm variant carries long cards, not short ones; 30 cards × 5 arms ran in the campaign at $0 |
+| **hybrid v1** | card contract + model-free oracle + independent verifier + swarm strip for independent zones + final gate | **9 accepted cards** on three boards; **7/7** independent passes; **8/8** oracle matches; **8/8** negative proofs; a two-zone card ran **27.0 s + 30.3 s** in parallel | what this section describes |
+
+![Topologies — schematic](screenshots/topologies-schematic.png)
+
+### Why the hybrid, and not any of them alone
+
+Two carriers were run on the same cards under the same rule. The **contract frame alone** closed 3/3 at 263.7k tokens in 24 steps (246.6 s); the **docs-tree frame with a swarm strip** closed 4/4 at 278.3k in 25 steps (**173.2 s — 30 % faster**, slightly dearer). Both had a verifier that was a different model from the executor. Neither is complete on its own: the frame cannot split one card between hands, and the docs frame has no independent acceptance of its own — its green comes from the frame's gates.
+
+So the hybrid is not a fourth opinion, it is the union of the two things that survived: the **contract's gates** (frozen card, hidden expected value, source-based oracle, negative proof, independent verifier) and the **docs frame's throughput** (facts in git, swarm strip for the zones a card can be cut into), closed by a final gate. Everything below is measured on that union.
+
 Measured on three private boards: **9 cards accepted**, seven of them through the full executor → oracle → verifier cycle — **7/7 independent passes, 8/8 oracle matches, 8/8 negative proofs**. Median cost of one execution step: **≈67k tokens / 42 s**; of the independent verification: **≈32k tokens / 47 s** — both on free model tiers, so what this loop spends is wall-clock, not money.
 
 *Known limits, stated as measured: executor legs are flaky under provider load (the largest observed leg ran 373 s, a 600 s timeout aborts a leg, two runs ended without a marker), and the loop closes only as fast as its slowest hand.*
