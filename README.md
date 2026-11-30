@@ -165,7 +165,7 @@ Reference points → **Helmert 3D (SVD)** → **Levenberg–Marquardt** → **Ne
 
 **Problem.** A surveyor draws a field abris (a hand sketch with numbered points) and then spends hours transferring it into CAD.
 
-**Approach.** Photo of the sketch → marker and text recognition → topographic DXF/DWG. **4 hours of manual drafting → 15 minutes.** In production use with surveying companies (Belarus).
+**Approach.** Photo of the sketch → marker and text recognition → topographic DXF/DWG. **4 hours of manual drafting → 15 minutes.** Sold to surveying companies in Belarus, source is proprietary.
 
 ![VETKA_DWG — block library audit](screenshots/vetka-dwg-library.png)
 
