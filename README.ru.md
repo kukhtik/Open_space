@@ -109,7 +109,7 @@
 
 ![Swarm — живая канбан-доска](screenshots/swarm-kanban.png)
 
-**Открытый код:** [hermes-reform](https://github.com/kukhtik/hermes-reform) — 21 влитая ветка реформы (стабильность ядра, security-база, desktop-стабильность), CI + независимое ревью моделями. Там же runbook сопутствующего мультипрофильного шлюза: один Telegram-бот на 13 профилей агентов через DM-топики (маршрутизация thread → профиль).
+**Код:** ядро контура закрытое; архитектура, измеренный runbook и цифры кампаний — на этой странице. Публичный код с тестами: [engineer-companion](https://github.com/kukhtik/engineer-companion).
 
 **Стек:** Python · Hermes Agent (канбан-диспетчер, middleware) · pytest как оракул · SHA-256 tamper-check · JSONL-траектории.
 
@@ -129,6 +129,8 @@
 | Латентность | **p50 130 мс** · p95 1 193 мс |
 | Масштаб | **21 214 фактов** поверх индекса 71 862 строк (вектор + BM25) |
 | Тесты | **768 / 775** проходят |
+
+**Публичный код:** [github.com/kukhtik/engineer-companion](https://github.com/kukhtik/engineer-companion) — индексатор, ядро гибридного поиска и набор тестов.
 
 <table>
 <tr>

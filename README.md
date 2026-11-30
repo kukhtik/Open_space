@@ -109,7 +109,7 @@ Reference run (`demo-calc-bugfix`): oracle `python test_calc.py` → `ALL TESTS 
 
 ![Swarm — live kanban board](screenshots/swarm-kanban.png)
 
-**Open code:** [hermes-reform](https://github.com/kukhtik/hermes-reform) — 21 merged reform branches (core stability, security baseline, desktop stability), CI + independent model review. Includes the runbook for the companion multi-profile gateway: one Telegram bot serving 13 agent profiles via DM topics (thread → profile routing).
+**Code:** the harness core is proprietary; the architecture, the measured runbook and the campaign numbers are in this page. Public code with tests: [engineer-companion](https://github.com/kukhtik/engineer-companion).
 
 **Stack:** Python · Hermes Agent (kanban dispatcher, middleware) · pytest as the oracle · SHA-256 tamper checks · JSONL trajectories.
 
@@ -129,6 +129,8 @@ Reference run (`demo-calc-bugfix`): oracle `python test_calc.py` → `ALL TESTS 
 | Latency | **p50 130 ms** · p95 1 193 ms |
 | Scale | **21 214 facts** over a 71 862-row vector + BM25 index |
 | Tests | **768 / 775** passing |
+
+**Public code:** [github.com/kukhtik/engineer-companion](https://github.com/kukhtik/engineer-companion) — the indexer, the hybrid retrieval core and the test suite.
 
 <table>
 <tr>
