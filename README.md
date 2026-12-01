@@ -177,6 +177,48 @@ The screenshot shows the block-library audit console: **444 / 444 blocks pass al
 
 ---
 
+## Vision Core — perception pipeline as a library
+
+**Problem.** Two projects need the same thing — to know what is on screen or in frame: a game client and a phone camera. Neither of them should own computer vision.
+
+**Approach.** A Rust workspace behind one contract: `FrameSource` → `Detector` → `Observation` (bbox, keypoints, text) → tracking → scene state → serialisation and metrics. Seven crates: `vc-frame`, `vc-detect`, `vc-track`, `vc-scene`, `vc-profile`, `vc-replay`, `vc-bench`. The core contains no domain word at all — no game names, no exercise names.
+
+**Why it looks like this.** Determinism is a requirement, not a preference: the same frame sequence has to produce the same scene, otherwise a test cannot run without a live game or a camera. The base path needs no GPU and no ONNX; detection backends are pluggable.
+
+**Stack:** Rust · Cargo workspace · serde · rayon · PNG replay fixtures.
+
+*Source is private; the architecture is documented here.*
+
+---
+
+## Research Hub — research work with machine acceptance
+
+**Problem.** An agent writing a research report easily produces text that looks finished and contains nothing checkable.
+
+**Approach.** Work is split into cards; a card's report goes through a machine oracle (`REPORT-OK` only above a minimum number of findings and citations), then an independent verify pass in a clean context, then a beam gate. Project facts live in the repository, not in the agent's memory.
+
+**Stack:** Python · hybrid research board (`research-hybrid-v1`) · card runner · oracle and verify scripts.
+
+*Source is private; the acceptance scheme is documented here.*
+
+---
+
+## GNSS Drawing Agent — an order into a drawing, accepted without a reference
+
+**Problem.** Topographic placement of survey marks — elevations, labels, layers — is routine work with a high cost of error, and diffing against the client's reference drawing must not be a dependency of the autonomous run.
+
+**Approach.** Input is exactly three files: the base DWG, the GNSS catalogue, the field brief. Every symbol comes from the `ШАБЛОН-2025` block library, nothing is drawn by hand. Acceptance is **norm-based, not diff-based**: every catalogue point carries a mark on the right layer with the right height, the label sits in world coordinates, no duplicates, nothing at (0,0) — and every check has to go red on a deliberately planted defect.
+
+**Measured.** One order: **5.33 s** end to end (read 2.08 / place 1.20 / accept 2.05), down from 11.02 s. Two-order batch: 2/2 PASS. Network rebuild round-trip: 57 wells, 373 labels, deleted = restored. PASS on three objects.
+
+**Also.** The same `core/*` is exposed twice: CLI shims for batch runs and an **MCP server with 67 tools** for live AutoCAD sessions.
+
+**Stack:** Python · ezdxf · MCP server · norm-based acceptance.
+
+*Site names, catalogues and reference drawings are not in this repository.*
+
+---
+
 ## PenaPivo / BeerLog — serverless Telegram bot + Mini App
 
 **What it is.** A live Telegram product: a beer-tasting journal with write-ups, statistics, shareable profile cards and ratings.
