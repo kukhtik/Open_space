@@ -14,6 +14,26 @@ Agentic systems · Offline RAG · Tool-verification loops · Numerical engineeri
 
 ---
 
+## Start here — one page, six repositories
+
+A single link for review: this page. The public code behind the sections below:
+
+| Repository | What it is | Measured, not claimed |
+|---|---|---|
+| **[neuro-property-trade](https://github.com/kukhtik/neuro-property-trade)** | Deterministic board-game engine (Godot 4): append-only event log, AI seats submit intents that the engine validates | **428 headless tests** green · MIT |
+| **[engineer-companion](https://github.com/kukhtik/engineer-companion)** | Fully offline RAG over 12 service manuals: LanceDB + BM25, local cross-encoder reranker, Gemma-3-4B on CPU, PySide6 desktop | **11,629 chunks** indexed (24,508 before filtering) · **67 tests** pass · MIT |
+| **[cad](https://github.com/kukhtik/cad)** | Field-sketch photo → DXF on the firm's own template: 444 named blocks, 8-step pipeline | 24 blocks placed · precision **0.833** / recall **0.909** · internal gate PASS, reference control **FAIL on 4** · [live demo](http://kukhto.is-a.dev/cad/) · MIT |
+| **[alfa-connectome-research](https://github.com/kukhtik/alfa-connectome-research)** | 60 days solo on a streaming order-book challenge — the research record, not a solution dump | **0.66038** public (282 of 5,841) · 104 submissions · 86 closed research axes · MIT |
+| **[RIGGER](https://github.com/kukhtik/RIGGER)** | AI auto-rigging: 3D model or screenshots → VRM 1.0, local models only, no paid APIs | VRM 1.0 compliance via a `verify` command · unit / property / physics / perceptual suites · MIT |
+| **[site-concepts](https://github.com/kukhtik/site-concepts)** | Two hand-coded websites, zero frameworks, zero third-party libraries | 0 libraries · 0 px horizontal scroll · 9 real defects found by headless-Chrome measurement · MIT |
+
+Profile and contacts: **[github.com/kukhtik](https://github.com/kukhtik)** · maxkukhto@gmail.com · Mogilev, Belarus (remote) · [LinkedIn](https://www.linkedin.com/in/max-kukhto-517091337/)
+
+**Contents.** [Hybrid harness](#hybrid-harness--one-frozen-card-three-machine-gates) · [Knowledge carrier](#knowledge-carrier--where-an-agent-keeps-project-facts) · [Swarm](#swarm--multi-agent-orchestration-with-machine-acceptance) · [Engineer Companion](#engineer-companion--offline-rag-over-medical-equipment-documentation) · [GeoConverter](#geoconverter--numerical-geodetic-calibration) · [VETKA_DWG](#vetka_dwg--survey-sketches--cad-drawings) · [Vision Core](#vision-core--perception-pipeline-as-a-library) · [Research Hub](#research-hub--research-work-with-machine-acceptance) · [GNSS Drawing Agent](#gnss-drawing-agent--an-order-into-a-drawing-accepted-without-a-reference) · [PenaPivo / BeerLog](#penapivo--beerlog--serverless-telegram-bot--mini-app) · [VTuber Rigger](#vtuber-rigger--ai-auto-rigging-model-or-screenshots--vrm-10) · [Neuro Property Trade](#neuro-property-trade--deterministic-board-game-engine--custom-ui) · [Razgon Quiz](#razgon-quiz--live-quiz-show-platform-hall-remote-builder) · [Hermes Viz](#hermes-viz--telemetry-console-for-an-agent-farm) · [Codebot](#codebot--telegram-bridge-to-a-coding-agent-runtime) · [Storybeam](#storybeam--ai-video-pipeline-active-fork) · [Trading research station](#trading-research-station--systematic-strategy-validation) · [Streaming stateful prediction](#streaming-stateful-prediction--a-research-problem) · [Static websites](#static-websites--hand-built-no-libraries) · [Stack](#stack) · [License](#license)
+
+---
+
+
 ## Hybrid harness — one frozen card, three machine gates
 
 **Problem.** An agent that reports “done” is not evidence: a self-check runs in the same context as the mistake, so it confirms it. And a task that carries the expected answer measures copying, not capability.
@@ -173,7 +193,9 @@ The screenshot shows the block-library audit console: **444 / 444 blocks pass al
 
 **Stack:** Python · custom CV pipeline (marker detection, OCR) · ezdxf · 444-block GUGK sign library · PySide6 / QML · CI with quality gates.
 
-*Source is private (commercial use); architecture and audit results are documented here.*
+**Public run:** [github.com/kukhtik/cad](https://github.com/kukhtik/cad) — the decision trace of one full sheet with both verdicts side by side (internal acceptance PASS, reference-etalon control FAIL on 4 criticals), plus [a live viewer](http://kukhto.is-a.dev/cad/).
+
+*Source is private (commercial use); architecture, audit results and one measured run are public.*
 
 ---
 
@@ -384,7 +406,9 @@ Engineering levers, verified in practice:
 
 A separate layer was **infrastructure resilience**: training ran on a 4 GB GPU under WSL, which silently restarted under load (page-cache leak through the 9p bridge). The fix — `posix_fadvise(DONTNEED)` on every parquet row group — stabilised the cache.
 
-*Competition task: the approach and engineering lessons are described; the data, metrics and code are not published (platform rules).*
+**Public write-up:** [github.com/kukhtik/alfa-connectome-research](https://github.com/kukhtik/alfa-connectome-research) — 104 submissions over 60 days, 0.66038 public (282 of 5,841), 86 closed research axes, every number reproducible from the artifacts.
+
+*Competition data and code are not published (platform rules); the research record and the engineering lessons are.*
 
 ---
 
