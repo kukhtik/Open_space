@@ -437,6 +437,13 @@ A separate layer — a **Tilda port**: the same site packaged so the client edit
 
 ---
 
+## License
+
+MIT — see [LICENSE](LICENSE). Screenshots of client work are published with identifying data
+masked; the source of the commercial products themselves is not included.
+
+---
+
 <div align="center">
 
 **[github.com/kukhtik](https://github.com/kukhtik)** · [linkedin.com/in/max-kukhto-517091337](https://www.linkedin.com/in/max-kukhto-517091337/) · maxkukhto@gmail.com · Mogilev, Belarus (remote)
