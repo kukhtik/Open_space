@@ -27,9 +27,9 @@ A single link for review: this page. The public code behind the sections below:
 | **[RIGGER](https://github.com/kukhtik/RIGGER)** | AI auto-rigging: 3D model or screenshots → VRM 1.0, local models only, no paid APIs | VRM 1.0 compliance via a `verify` command · unit / property / physics / perceptual suites · MIT |
 | **[site-concepts](https://github.com/kukhtik/site-concepts)** | Two hand-coded websites, zero frameworks, zero third-party libraries | 0 libraries · 0 px horizontal scroll · 9 real defects found by headless-Chrome measurement · MIT |
 
-Profile and contacts: **[github.com/kukhtik](https://github.com/kukhtik)** · maxkukhto@gmail.com · Mogilev, Belarus (remote) · [LinkedIn](https://www.linkedin.com/in/max-kukhto-517091337/)
+Profile and contacts: **[github.com/kukhtik](https://github.com/kukhtik)** · maxkukhto@gmail.com · Mogilev, Belarus (remote) · [LinkedIn](https://www.linkedin.com/in/max-kukhto-294682165/)
 
-**Contents.** [Hybrid harness](#hybrid-harness--one-frozen-card-three-machine-gates) · [Engineer Companion](#engineer-companion--offline-rag-over-medical-equipment-documentation) · [VETKA_DWG / cad](#vetka_dwg--survey-sketches--cad-drawings) · [Neuro Property Trade](#neuro-property-trade--deterministic-board-game-engine--custom-ui) · [Streaming prediction / alfa](#streaming-stateful-prediction--a-research-problem) · [VTuber Rigger](#vtuber-rigger--ai-auto-rigging-model-or-screenshots--vrm-10) · [Static websites](#static-websites--hand-built-no-libraries) · [Stack](#stack)
+**Contents.** [Hybrid harness](#hybrid-harness--one-frozen-card-three-machine-gates) · [Agent harness](#agent-harness--agentctl-and-forge) · [Engineer Companion](#engineer-companion--offline-rag-over-medical-equipment-documentation) · [VETKA_DWG / cad](#vetka_dwg--survey-sketches--cad-drawings) · [Neuro Property Trade](#neuro-property-trade--deterministic-board-game-engine--custom-ui) · [Streaming prediction / alfa](#streaming-stateful-prediction--a-research-problem) · [VTuber Rigger](#vtuber-rigger--ai-auto-rigging-model-or-screenshots--vrm-10) · [Static websites](#static-websites--hand-built-no-libraries) · [Stack](#stack)
 
 The remaining sections (swarm, GeoConverter, Vision Core, Research Hub, GNSS Drawing Agent, PenaPivo, Razgon Quiz, Hermes Viz, Codebot, Storybeam, trading research) follow below in the same format: problem, approach, measured result, stack.
 
@@ -107,6 +107,26 @@ What is worth copying is not the skills but the **self-test**: twelve requiremen
 **The result in one line:** carrier cost = **rounds to discover the fact + reads to extract it**. The format is secondary; the harness decides. The docs tree is cheaper where the context file arrives by itself, and it doubles the cost where the agent must first go looking — an index command narrows that gap by 28 % but does not close it.
 
 **Stack:** the same runner · request-size instrumentation that attributes tokens to system prompt, tool schemas and the skill index · paired non-parametric tests on joint cells (timeouts discarded, never silently compared).
+
+---
+
+## Agent harness — Agentctl and Forge
+
+**Problem.** An agent that runs on your machine quietly gets two things wrong: the host's secrets leak into child processes, and its "done" is taken at face value. The harnesses I tried did not treat either as a gate.
+
+**Approach.** Agentctl is a standalone personal control layer: Python backend, Studio web panel, OpenAI-compatible API, Telegram bot with per-project topics, scheduler, plugins, SQLite WAL. Access is fail-closed: without `AGENTCTL_WEB_TOKEN` a non-loopback request gets 401, token comparison is constant-time, and a child agent receives a stripped environment without API keys. Forge is the autonomous loop around it: a task card with frozen paths, a worktree from the best commit, a per-run spend cap, an anti-cheat diff gate, and acceptance land / partial / graveyard.
+
+| Mechanism | How it works |
+|---|---|
+| **Fail-closed access** | `AGENTCTL_WEB_TOKEN` is required: without it a non-loopback request gets 401, comparison via `hmac.compare_digest` |
+| **Secret isolation** | `stripped_env()` removes keys before spawning a child agent; sandbox on bwrap where available |
+| **Voice** | Local faster-whisper (small, CPU, int8, VAD) to text, edge-tts (`ru-RU-DmitryNeural`) back; ffmpeg 16 kHz mono in, opus 32 kbit/s for Telegram. Input and readback, not real-time duplex |
+| **Autonomous loop** | Forge: card with frozen paths → worktree from the best commit → spend cap → anti-cheat diff → verdict **land / partial / graveyard**; 75 tests |
+| **What the gate decides** | Improvement is decided by the gate, not by the agent: a run is accepted only if the checks pass and the diff stays inside the frozen scope |
+
+**Measured:** 117 tests green in CI on `6fab9617` (audit 15.12.2026); 21 merged branches earlier on the same code base with CI and an independent-model review; Forge v7 carries 75 tests and a demo that runs without network. Limits, stated plainly: voice is input plus readback, not duplex; the harness has no MCP inside; the core is private and this page is the architecture record.
+
+**Stack:** Python · FastAPI · SQLite WAL · faster-whisper · edge-tts · ffmpeg · Telegram Bot API · OpenAI-compatible API · bwrap · GitHub Actions.
 
 ---
 
@@ -472,7 +492,7 @@ masked; the source of the commercial products themselves is not included.
 
 <div align="center">
 
-**[github.com/kukhtik](https://github.com/kukhtik)** · [linkedin.com/in/max-kukhto-517091337](https://www.linkedin.com/in/max-kukhto-517091337/) · maxkukhto@gmail.com · Mogilev, Belarus (remote)
+**[github.com/kukhtik](https://github.com/kukhtik)** · [linkedin.com/in/max-kukhto-294682165](https://www.linkedin.com/in/max-kukhto-294682165/) · maxkukhto@gmail.com · Mogilev, Belarus (remote)
 
 <sub>Interface screenshots are captured from working builds; client-identifying data (site names, local coordinate systems, zone numbers, coordinate catalogs) is masked. The EC chat and BeerLog shots show demo content. Every metric is from a measured run.</sub>
 
